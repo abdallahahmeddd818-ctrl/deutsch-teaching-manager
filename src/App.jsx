@@ -270,7 +270,7 @@ function App() {
           <div className="schedule-grid">
             {days.map((day, i) => <div className="day-column" key={day}><h4>{day}</h4>
               {groups.filter(g => (g.days || []).includes(i)).map(g => <div className="event" key={g.id}>
-                <b>{g.name}</b><span>{g.start_time?.slice(0, 5) || 'Time TBD'} – {g.end_time?.slice(0, 5) || ''}</span>
+                <b>{g.name}</b><span>{formatTime(g.start_time)} – {formatTime(g.end_time)}</span>
                 <small>{g.modality}</small>
               </div>)}
             </div>)}
