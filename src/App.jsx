@@ -20,6 +20,13 @@ const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 
 const money = n => new Intl.NumberFormat('en-EG', {
   style: 'currency', currency: 'EGP', maximumFractionDigits: 0
 }).format(Number(n || 0));
+const formatTime = value => {
+  if (!value) return 'Time TBD';
+  const [hours, minutes] = value.slice(0, 5).split(':').map(Number);
+  const suffix = hours >= 12 ? 'PM' : 'AM';
+  const hour12 = hours % 12 || 12;
+  return `${hour12}:${String(minutes).padStart(2, '0')} ${suffix}`;
+};
 const greeting = () => {
   const h = new Date().getHours();
   return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
