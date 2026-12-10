@@ -104,6 +104,33 @@ const [confirmPassword, setConfirmPassword] = useState('');
       setError('Account request sent. Check your email to confirm your account, then sign in.');
     }
   }
+  async function changePassword(e) {
+  e.preventDefault();
+  setError('');
+
+  if (newPassword.length < 6) {
+    setError('Password must be at least 6 characters.');
+    return;
+  }
+
+  if (newPassword !== confirmPassword) {
+    setError('Passwords do not match.');
+    return;
+  }
+
+  const { error } = await supabase.auth.updateUser({
+    password: newPassword
+  });
+
+  if (error) {
+    setError(error.message);
+  } else {
+    setShowPasswordForm(false);
+    setNewPassword('');
+    setConfirmPassword('');
+    alert('Password changed successfully!');
+  }
+}
 
   async function addGroup(e) {
     e.preventDefault();
