@@ -42,6 +42,9 @@ function App() {
   const [error, setError] = useState('');
   const [showForm, setShowForm] = useState(false);
   const [mobileNav, setMobileNav] = useState(false);
+  const [showPasswordForm, setShowPasswordForm] = useState(false);
+const [newPassword, setNewPassword] = useState('');
+const [confirmPassword, setConfirmPassword] = useState('');
   const [form, setForm] = useState({
     name: '', source: 'my_own_group', academy_name: '', branch: '',
     modality: 'online', days: [], start_time: '18:00', end_time: '20:00',
