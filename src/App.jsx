@@ -346,6 +346,49 @@ const [confirmPassword, setConfirmPassword] = useState('');
         </section>}
       </main>
 
+     {showPasswordForm && (
+  <div className="modal-backdrop">
+    <div className="modal">
+      <div className="modal-head">
+        <h2>Change Password</h2>
+        <button
+          className="icon-btn"
+          onClick={() => setShowPasswordForm(false)}
+        >
+          <X />
+        </button>
+      </div>
+
+      <form onSubmit={changePassword}>
+        <label>
+          New Password
+          <input
+            type="password"
+            minLength="6"
+            required
+            value={newPassword}
+            onChange={e => setNewPassword(e.target.value)}
+          />
+        </label>
+
+        <label>
+          Confirm New Password
+          <input
+            type="password"
+            minLength="6"
+            required
+            value={confirmPassword}
+            onChange={e => setConfirmPassword(e.target.value)}
+          />
+        </label>
+
+        <button className="primary" type="submit">
+          Update Password
+        </button>
+      </form>
+    </div>
+  </div>
+)}
       {showForm && <div className="modal-backdrop" onClick={() => setShowForm(false)}>
         <div className="modal" onClick={e => e.stopPropagation()}>
           <div className="modal-head"><div><p className="eyebrow">WORKSPACE SETUP</p><h2>Add a teaching group</h2></div>
