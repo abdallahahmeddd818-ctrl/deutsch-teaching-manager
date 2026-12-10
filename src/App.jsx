@@ -249,6 +249,9 @@ const [confirmPassword, setConfirmPassword] = useState('');
           <div className="profile"><div className="avatar">A</div>
             <div><b>Abdallah</b><small>Personal workspace</small></div>
           </div>
+        <button className="logout" onClick={() => setShowPasswordForm(true)}>
+  Change Password
+</button>
           <button className="logout" onClick={() => supabase.auth.signOut()}>
             <LogOut size={16} /> Sign out
           </button>
